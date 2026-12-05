@@ -116,7 +116,7 @@ async def echo(message: Message):
 async def russian(message: Message):
     user_languages[message.from_user.id] = "ru"
     await message.answer(
-        texts["ru"]["welcome"],
+        texts["ru"]["wellcome"],
         reply_markup=create_menu("ru")
     )
 # ROMANIAN
@@ -185,23 +185,27 @@ class Registration(StatesGroup):
     age = State()
     date = State()
 
-@dp.message(Command("registration"))
+@dp.message(F.text.in_([
+    "Зарегистрироваться на курс",
+    "înregistrarea pentru curs",
+    "Registration for the course"
+]))
 async def from_FSM(message:Message, state: FSMContext):
-    # Task add lounguage param. And create multilanguage.
-    # language = user_languages.get(message.from_user.id, "ru")
-    # print(language)
-    await message.answer("Hi, enter your name, please.")
+    language = user_languages.get(message.from_user.id, "ru")
+    await message.answer(texts[language]["registration"]["name"])
     await state.set_state(Registration.name)
 
 @dp.message(Registration.name)
 async def name_FSM(message:Message, state: FSMContext):
-    await message.answer("Thank you! Now enter your age.")
+    language = user_languages.get(message.from_user.id, "ru")
+    await message.answer(texts[language]["registration"]["age"])
     await state.update_data(name=message.text)
     await state.set_state(Registration.age)
 
 @dp.message(Registration.age)
 async def name_FSM(message:Message, state: FSMContext):
-    await message.answer("Thank you! Enter please the date when you want to start.")
+    language = user_languages.get(message.from_user.id, "ru")
+    await message.answer(texts[language]["registration"]["date"])
     await state.update_data(age=message.text)
     await state.set_state(Registration.date)
 
@@ -210,7 +214,8 @@ async def name_FSM(message:Message, state: FSMContext):
     await state.update_data(date=message.text)
     data = await state.get_data()
     print(data)
-    await message.answer("Thank you! Your request sent.")
+    language = user_languages.get(message.from_user.id, "ru")
+    await message.answer(texts[language]["registration"]["message_thank"])
     await state.clear()
 
 # Examples for Class
@@ -225,6 +230,15 @@ async def name_FSM(message:Message, state: FSMContext):
 # car1 = Car("Красный", "BMW")
 # car2 = Car("Синий", "Audi")
 # Examples for Class
+
+# REGEX
+import re
+phone = "69123456"
+pattern = r"^\d{8}$"
+if re.match(pattern, phone):
+    print("Correct phone")
+else:
+    print("Incorrect phone")
 
 async def main():
     await dp.start_polling(bot)

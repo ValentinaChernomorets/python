@@ -1,7 +1,7 @@
 texts = {
     "ru": {
         # Приветствие
-        "welcome": "Здравствуйте! Добро пожаловать в нашу школу!",
+        "wellcome": "Здравствуйте! Добро пожаловать в нашу школу!",
 
         # Кнопки меню
         "menu": {
@@ -9,7 +9,8 @@ texts = {
             "information": "Информация о школе",
             "services": "Направления обучения",
             "schedule": "Расписание занятий",
-            "news": "Новости школы"
+            "news": "Новости школы",
+            "registration": "Зарегистрироваться на курс"
         },
 
         # Контактная информация
@@ -28,17 +29,24 @@ texts = {
             "no_channel": "Хорошо! Вы всегда можете присоединиться позже.",
             "yes": "Хочу добавляться в канал",
             "no": "Не хочу добавляться в канал"
+        },
+        "registration": {
+            "name": "Здравствуйте, внесите своё имя пожалуйста!",
+            "age": "Укажите сколько вам лет.",
+            "date": "Спасибо, укажите дату, когда вы можете начать заниматься.",
+            "message_thank": "Спасибо за вашу регистрацию!"
         }
     },
 
     "ro": {
-        "welcome": "Bun venit la școala noastră!",
+        "wellcome": "Bun venit la școala noastră!",
         "menu": {
             "contacts": "Contacte",
             "information": "Informații despre școală",
             "services": "Direcții de studiu",
             "schedule": "Orarul lecțiilor",
-            "news": "Noutățile școlii"
+            "news": "Noutățile școlii",
+            "registration": "înregistrarea pentru curs"
         },
         "contacts": (
             "🏫 School Marina Velixar\n"
@@ -53,17 +61,24 @@ texts = {
             "no_channel": "Amenda! Vă puteți înscrie oricând mai târziu.",
             "yes": "Vreau să fiu adăugat la canal",
             "no": "Nu vreau să fiu adăugat la canal"
+        },
+        "registration": {
+            "name": "Bună ziua, vă rugăm să introduceți numele dumneavoastră!",
+            "age": "Vă rugăm să indicați câți ani aveți.",
+            "date": "Mulțumesc, vă rog să ne indicați data la care puteți începe studiul.",
+            "message_thank": "Vă mulțumim pentru înregistrare!"
         }
     },
 
     "en": {
-        "welcome": "Welcome to our school!",
+        "wellcome": "Welcome to our school!",
         "menu": {
             "contacts": "Contacts",
             "information": "About the school",
             "services": "Learning directions",
             "schedule": "Class schedule",
-            "news": "School news"
+            "news": "School news",
+            "registration": "Registration for the course"
         },
         "contacts": (
             "🏫 School Marina Velixar\n"
@@ -78,6 +93,12 @@ texts = {
             "no_channel": "Alright! You can always join later.",
             "yes": "I want to join the channel",
             "no": "I don’t want to join the channel"
+        },
+        "registration": {
+            "name": "Hi, enter your name, please.",
+            "age": "Thank you! Now enter your age.",
+            "date": "Thank you! Enter please the date when you want to start.",
+            "message_thank": "Thank you, for your registration!"
         }
     }
 }

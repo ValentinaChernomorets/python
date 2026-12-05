@@ -40,7 +40,8 @@ def create_menu(language):
                 KeyboardButton(text=texts[language]["menu"]["schedule"])
             ],
             [
-                KeyboardButton(text=texts[language]["menu"]["news"])
+                KeyboardButton(text=texts[language]["menu"]["news"]),
+                KeyboardButton(text=texts[language]["menu"]["registration"])
             ]
         ],
         resize_keyboard=True
