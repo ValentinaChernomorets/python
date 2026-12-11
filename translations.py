@@ -33,7 +33,8 @@ texts = {
         "registration": {
             "name": "Здравствуйте, внесите своё имя пожалуйста!",
             "age": "Укажите сколько вам лет.",
-            "date": "Спасибо, укажите дату, когда вы можете начать заниматься.",
+            "date": "Укажите дату, когда вы можете начать заниматься (в формате ДД.ММ.ГГГГ).",
+            "phone": "Укажите пожалуйста свой номер телефона, для связи (+373XXXXXXXX).",
             "message_thank": "Спасибо за вашу регистрацию!"
         }
     },
@@ -65,7 +66,8 @@ texts = {
         "registration": {
             "name": "Bună ziua, vă rugăm să introduceți numele dumneavoastră!",
             "age": "Vă rugăm să indicați câți ani aveți.",
-            "date": "Mulțumesc, vă rog să ne indicați data la care puteți începe studiul.",
+            "date": "Vă rog să ne indicați data la care puteți începe studiul (formate de date -  DD.LL.AA).",
+            "phone": "Vă rugăm să furnizați numărul dumneavoastră de telefon pentru contact (+373XXXXXXXX).",
             "message_thank": "Vă mulțumim pentru înregistrare!"
         }
     },
@@ -97,7 +99,8 @@ texts = {
         "registration": {
             "name": "Hi, enter your name, please.",
             "age": "Thank you! Now enter your age.",
-            "date": "Thank you! Enter please the date when you want to start.",
+            "date": "Enter please the date when you want to start (format date - DD.MM.YY).",
+            "phone": "Please, provide your phone number so we can get in touch (+373XXXXXXXX).",
             "message_thank": "Thank you, for your registration!"
         }
     }

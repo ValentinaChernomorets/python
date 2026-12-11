@@ -1,4 +1,5 @@
 import sqlite3
+from pathlib import Path
 
 connect = sqlite3.connect("users.db")
 cursor = connect.cursor()
@@ -36,3 +37,39 @@ for user in users:
     print(user)
 
 connect.close()
+
+# Create new table 
+DB_DIR = Path(__file__).resolve().parent / "database"
+DB_DIR.mkdir(exist_ok=True)
+DB_NAME = DB_DIR / "school.db"
+
+def create_table():
+    connection = sqlite3.connect(DB_NAME)
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS applications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            telegram_id INTEGER NOT NULL,
+            name TEXT NOT NULL,
+            age INTEGER NOT NULL,
+            phone TEXT NOT NULL
+        )
+    """)
+
+    connection.commit()
+    connection.close()
+
+# Function for save data 
+def save_application(telegram_id, name, age, phone):
+    connection = sqlite3.connect(DB_NAME)
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        INSERT INTO applications
+        (telegram_id, name, age, phone)
+        VALUES (?, ?, ?, ?)
+    """, (telegram_id, name, age, phone))
+
+    connection.commit()
+    connection.close()

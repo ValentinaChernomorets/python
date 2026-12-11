@@ -10,6 +10,8 @@ import logging
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.storage.memory import MemoryStorage
+import re
+from db import create_table, save_application
 
 logging.basicConfig(level=logging.INFO)
 
@@ -179,12 +181,13 @@ async def no_channel(callback: CallbackQuery):
         texts[language]["question_contact"]["no_channel"]
     )
 
-# Step 8
 class Registration(StatesGroup):
     name = State()
     age = State()
     date = State()
+    phone = State()
 
+# Begining of registration
 @dp.message(F.text.in_([
     "Зарегистрироваться на курс",
     "înregistrarea pentru curs",
@@ -195,27 +198,62 @@ async def from_FSM(message:Message, state: FSMContext):
     await message.answer(texts[language]["registration"]["name"])
     await state.set_state(Registration.name)
 
+# Step 1: Name
 @dp.message(Registration.name)
 async def name_FSM(message:Message, state: FSMContext):
     language = user_languages.get(message.from_user.id, "ru")
-    await message.answer(texts[language]["registration"]["age"])
     await state.update_data(name=message.text)
+    await message.answer(texts[language]["registration"]["age"])
     await state.set_state(Registration.age)
 
+# Step 2: Age
 @dp.message(Registration.age)
-async def name_FSM(message:Message, state: FSMContext):
+async def age_FSM(message: Message, state: FSMContext):
     language = user_languages.get(message.from_user.id, "ru")
-    await message.answer(texts[language]["registration"]["date"])
     await state.update_data(age=message.text)
+    await message.answer(texts[language]["registration"]["date"])
     await state.set_state(Registration.date)
 
+# Step 3: Date
 @dp.message(Registration.date)
-async def name_FSM(message:Message, state: FSMContext):
-    await state.update_data(date=message.text)
-    data = await state.get_data()
-    print(data)
+async def date_FSM(message: Message, state: FSMContext):
     language = user_languages.get(message.from_user.id, "ru")
-    await message.answer(texts[language]["registration"]["message_thank"])
+    date = message.text.strip()
+    pattern = r"^\d{2}\.\d{2}\.\d{4}$"
+    # Check date format
+    if not re.fullmatch(pattern, date):
+        await message.answer(texts[language]["registration"]["date"])
+        return
+    await state.update_data(date=date)
+    await message.answer(texts[language]["registration"]["phone"])
+    await state.set_state(Registration.phone)
+
+# Step 4: Phone
+@dp.message(Registration.phone)
+async def phone_FSM(message: Message, state: FSMContext):
+    language = user_languages.get(message.from_user.id, "ru")
+    phone = message.text.strip()
+    pattern = r"^\+373\d{8}$"
+    # Check phone format
+    if not re.fullmatch(pattern, phone):
+        await message.answer(texts[language]["registration"]["phone"])
+        return
+    await state.update_data(phone=phone)
+# /-------save data to the table -------/
+ # Get all data wich user enter
+    data = await state.get_data()
+    # Save application to DB
+    save_application(
+        telegram_id=message.from_user.id,
+        name=data["name"],
+        age=int(data["age"]),
+        phone=phone
+    )
+# /-------save data to the table -------/
+    await message.answer(
+        texts[language]["registration"]["message_thank"]
+    )
+    # Finish registration
     await state.clear()
 
 # Examples for Class
@@ -232,15 +270,16 @@ async def name_FSM(message:Message, state: FSMContext):
 # Examples for Class
 
 # REGEX
-import re
-phone = "69123456"
-pattern = r"^\d{8}$"
-if re.match(pattern, phone):
-    print("Correct phone")
-else:
-    print("Incorrect phone")
+# import re
+# phone = "69123456"
+# pattern = r"^\d{8}$"
+# if re.match(pattern, phone):
+#     print("Correct phone")
+# else:
+#     print("Incorrect phone")
 
 async def main():
+    create_table()
     await dp.start_polling(bot)
 
 if __name__=="__main__":
