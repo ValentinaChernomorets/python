@@ -1,3 +1,7 @@
+# ==============================
+# IMPORTS
+# ==============================
+# Import library and functions for Chat Bot.
 from aiogram import Bot, Dispatcher
 from aiogram.enums import ParseMode
 from aiogram.client.default import DefaultBotProperties
@@ -21,8 +25,7 @@ logging.info("Bot started")
 from aiogram.filters import Command
 import asyncio
 bot = Bot(
-    # token ='ВАШ TOKEN BOT FATHER',
-    token = '9245889231:AAH6gJBtFrWqGZEaI0ABU6RXjEnVej3W3CA',
+    token = '9245889231:AAH6gJBtFrWqGZEaI0ABU6RXjEnVej3W3CA', # token = 'Your TOKEN BOTFATHER',
     default = DefaultBotProperties(parse_mode=ParseMode.HTML)
 )
 dp = Dispatcher(storage=MemoryStorage())
@@ -106,6 +109,11 @@ dp = Dispatcher(storage=MemoryStorage())
 # ---------------------------------------------------------//------------------------------//---------------------------------
 # Step 6 Create buttons depending on language
 # Create variable to save user language - user_languages
+
+# ==============================
+# MESSAGE HANDLERS
+# ==============================
+# Handle the /start command
 user_languages = {}
 @dp.message(Command("start"))
 async def echo(message: Message):
@@ -113,7 +121,10 @@ async def echo(message: Message):
         "Hello! 🖐️ Welcome to School Marina Velixar!🏫\n"
         "What language to speak do you prefer?\n"
         "Enter: RU, MD или EN", reply_markup=keyb)
-# RUSSIAN
+# ==============================
+# KEYBOARDS
+# ==============================
+# Create language selection keyboard
 @dp.message(F.text == "🇷🇺 RU")
 async def russian(message: Message):
     user_languages[message.from_user.id] = "ru"
@@ -227,7 +238,10 @@ async def date_FSM(message: Message, state: FSMContext):
     await state.update_data(date=date)
     await message.answer(texts[language]["registration"]["phone"])
     await state.set_state(Registration.phone)
-
+# ==============================
+# DATABASE
+# ==============================
+# Save application to batabase
 # Step 4: Phone
 @dp.message(Registration.phone)
 async def phone_FSM(message: Message, state: FSMContext):
@@ -251,7 +265,7 @@ async def phone_FSM(message: Message, state: FSMContext):
     )
 # /-------save data to the table -------/
     await message.answer(
-        texts[language]["registration"]["message_thank"]
+        texts[language]["registration"]["message_thank"], reply_markup=create_menu(language)
     )
     # Finish registration
     await state.clear()
@@ -277,7 +291,10 @@ async def phone_FSM(message: Message, state: FSMContext):
 #     print("Correct phone")
 # else:
 #     print("Incorrect phone")
-
+# ==============================
+# DATABASE
+# ==============================
+# When start work bot, call the function create_table()
 async def main():
     create_table()
     await dp.start_polling(bot)

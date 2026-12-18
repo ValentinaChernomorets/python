@@ -44,6 +44,16 @@ DB_DIR.mkdir(exist_ok=True)
 DB_NAME = DB_DIR / "school.db"
 
 def create_table():
+    """
+    Create the applications table.
+
+    Columns:
+        id: Unique application identifier.
+        telegram_id: Telegram user ID.
+        name: Student's name.
+        age: Student's age.
+        phone: Student's phone number.
+    """
     connection = sqlite3.connect(DB_NAME)
     cursor = connection.cursor()
 
@@ -62,6 +72,18 @@ def create_table():
 
 # Function for save data 
 def save_application(telegram_id, name, age, phone):
+    """
+    Save a student application to the database.
+
+    Args:
+        telegram_id: Telegram user ID.
+        name: Student's name.
+        age: Student's age.
+        phone: Student's phone number.
+
+    Process:
+        Insert application data into the "applications" table.
+    """
     connection = sqlite3.connect(DB_NAME)
     cursor = connection.cursor()
 
